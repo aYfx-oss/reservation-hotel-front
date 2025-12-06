@@ -1,0 +1,118 @@
+/* Vidéo en fond avec un effet de flou */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Ajouter un flou à la vidéo en arrière-plan */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://path_to_your_video.mp4') no-repeat center center fixed;
+    background-size: cover;
+    filter: blur(8px); /* Flou de la vidéo */
+    z-index: -1; /* La vidéo est en arrière-plan */
+}
+
+/* Titre avec texte en gradient et glow */
+.text-gradient {
+    font-size: 4rem;
+    font-weight: bold;
+    color: transparent;  /* Le texte devient transparent */
+    background-image: linear-gradient(to right, #00d1ff, #73f39e);  /* Dégradé de couleur */
+    background-clip: text;  /* Applique le gradient au texte */
+    -webkit-background-clip: text; /* Pour Safari */
+    text-align: center;
+    animation: gradientGlow 3s ease-in-out forwards;
+    text-shadow: 0 0 10px #00d1ff, 0 0 20px #73f39e;
+    position: absolute;
+    top: 15%;  /* Positionne le texte plus haut (ajusté) */
+    left: 50%;
+    transform: translateX(-50%);  /* Centrage horizontal */
+    z-index: 1; /* S'assurer que le texte soit visible au-dessus */
+}
+
+/* Animation du glow pour le texte */
+@keyframes gradientGlow {
+    0% {
+        text-shadow: 0 0 5px #00d1ff, 0 0 10px #73f39e;
+    }
+    50% {
+        text-shadow: 0 0 10px #00d1ff, 0 0 20px #73f39e;
+    }
+    100% {
+        text-shadow: 0 0 5px #00d1ff, 0 0 10px #73f39e;
+    }
+}
+
+/* Bouton avec effet de survol et animation */
+.button-style {
+    padding: 15px 40px;
+    background-color: rgba(39, 39, 39, 0.76);
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    text-transform: uppercase;
+    margin-top: 2rem; /* Espacement entre le titre et le bouton */
+    position: absolute; /* Bouton positionné absolu */
+    top: 35%;  /* Positionner le bouton sous le titre */
+    z-index: 1; /* S'assurer que le texte soit visible au-dessus */
+
+}
+
+/* Effet de survol du bouton */
+.button-style:hover {
+    background-color: #abf8ec;
+    transform: scale(1.05);
+    box-shadow: 0 10px 40px rgba(5, 5, 5, 5);
+}
+
+/* Effet du bouton lorsqu'il est cliqué */
+.button-style:active {
+    transform: scale(0.95);
+}
+
+/* Section de texte supplémentaire sous le bouton */
+.text-container {
+    color: white; /* Texte en blanc */
+    text-align: center;
+    font-size: 1.2rem;
+    z-index: 1;
+    margin-top: 2rem;
+    position: absolute; /* Bouton positionné absolu */
+    z-index: 1; /* S'assurer que le texte soit visible au-dessus */
+
+
+}
+
+/* Ajuster le layout pour faire en sorte que le texte tienne bien */
+h1 {
+    color: white;
+    text-shadow: 0 0 5px #ffffff, 0 0 10px #ffffff;
+}
+
+/* Personnaliser le texte "Réservation Hôtelière" pour lui donner un gradient spécifique */
+.reservation-gradient {
+    background-image: linear-gradient(to right, #00d1ff, #73f39e); /* Gradient */
+    background-clip: text;
+    -webkit-background-clip: text; /* For the browsers that support it */
+    color: transparent; /* Make the text transparent for the gradient to appear */
+    font-weight: bold;
+    font-size: 2rem;
+    text-align: center;
+}
